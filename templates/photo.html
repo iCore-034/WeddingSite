@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузить фото</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Luxurious+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v=20260427-photo2">
+</head>
+<body class="photo-body">
+    <main class="page photo-page">
+        <section class="panel photo-hero reveal reveal-fade">
+            <div class="photo-hero-inner">
+                <p class="hero-overline reveal reveal-scale" data-reveal-delay="0">Wedding Day</p>
+                <h1 class="reveal reveal-fade-up" data-reveal-delay="60">Загрузить фото</h1>
+                <p class="photo-hero-copy reveal reveal-fade-up" data-reveal-delay="120">
+                    Поделитесь кадрами этого дня, и мы бережно сохраним их в нашей маленькой свадебной галерее.
+                </p>
+            </div>
+        </section>
+
+        <section class="panel content-shell photo-upload-section reveal reveal-fade-up">
+            <div class="single-column photo-upload-column">
+                <article class="photo-upload-card reveal reveal-scale" data-reveal-delay="40">
+                    <div class="photo-upload-card-header">
+                        <p class="section-kicker">Форма загрузки</p>
+                    </div>
+                    {% if success %}
+                    <div class="success-banner photo-success-banner">
+                        Спасибо, фотографии сохранены.
+                    </div>
+                    {% endif %}
+
+                    <form action="/photo" method="post" enctype="multipart/form-data" class="photo-upload-form" id="photo-upload-form">
+                        <label class="photo-dropzone" id="photo-dropzone">
+                            <!-- <span class="photo-dropzone-eyebrow">DnD</span> -->
+                            <span class="photo-dropzone-title">Выберите файл</span>
+                            <span class="photo-dropzone-copy" id="photo-file-status">Файл пока не выбран</span>
+                            <span class="photo-ready-note" id="photo-ready-note">После выбора здесь появится сообщение, что фотографии готовы к отправке.</span>
+                            <span class="photo-choose-button">Выбрать фото</span>
+                            <input
+                                type="file"
+                                name="photos"
+                                id="photo-input"
+                                accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif"
+                                multiple
+                                required
+                            >
+                        </label>
+
+                        <div class="form-actions photo-actions">
+                            <button type="submit" class="primary-button submit-button">Отправить фотографии</button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', path='/app.js') }}?v=20260427-photo2"></script>
+</body>
+</html>

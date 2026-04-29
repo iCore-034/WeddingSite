@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+    container_name: wedding-site-app
+    restart: unless-stopped
+    expose:
+      - "8000"
+    volumes:
+      - ./guest_submissions.json:/app/guest_submissions.json
+      - ./photo_uploads:/app/photo_uploads
+
+  caddy:
+    image: caddy:2
+    container_name: wedding-site-caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

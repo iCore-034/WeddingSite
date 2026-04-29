@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Submissions</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v=20260427-submissions1">
+</head>
+<body class="submissions-body">
+    <main class="page submissions-page">
+        <section class="panel submissions-hero reveal reveal-fade">
+            <div class="submissions-hero-inner">
+                <p class="hero-overline reveal reveal-scale" data-reveal-delay="0">Wedding Day</p>
+                <h1 class="reveal reveal-fade-up" data-reveal-delay="120">Анкеты гостей</h1>
+                <p class="submissions-hero-copy reveal reveal-fade-up" data-reveal-delay="220">
+                    На этой скрытой странице собраны все сохранённые ответы из файла заявок.
+                </p>
+                <div class="submissions-stats reveal reveal-fade-up" data-reveal-delay="300">
+                    <div class="submissions-stat">
+                        <span>Гостей</span>
+                        <strong>{{ total_guests }}</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-shell submissions-section reveal reveal-fade-up">
+            <div class="single-column submissions-column">
+                {% if submissions %}
+                    <article class="submission-card submission-summary-card reveal reveal-fade-up" data-reveal-delay="30">
+                        <div class="submission-card-header">
+                            <h2>Сводка по напиткам</h2>
+                        </div>
+                        <div class="submission-summary-grid">
+                            {% if drink_summary %}
+                                {% for item in drink_summary %}
+                                <div class="submission-summary-item">
+                                    <span>{{ item.name }}</span>
+                                    <strong>{{ item.count }}</strong>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="submission-summary-empty">Пока по напиткам ничего не выбрано.</p>
+                            {% endif %}
+                        </div>
+                        {% if other_drinks %}
+                        <div class="submission-other-drinks">
+                            <span>Другое</span>
+                            <p>{{ other_drinks|join(", ") }}</p>
+                        </div>
+                        {% endif %}
+                    </article>
+                    <div class="submission-list">
+                        {% for submission in submissions %}
+                        <article class="submission-card reveal reveal-fade-up" data-reveal-delay="{{ loop.index0 * 70 }}">
+                            <div class="submission-card-header">
+                                <h2>
+                                    {% for guest in submission.guests %}
+                                        {{ guest.first_name }} {{ guest.last_name }}{% if not loop.last %}, {% endif %}
+                                    {% endfor %}
+                                </h2>
+                                <span>{{ submission.guests|length }} гостей</span>
+                            </div>
+                            <div class="submission-guests">
+                                {% for guest in submission.guests %}
+                                <section class="submission-guest">
+                                    <div class="submission-guest-title">
+                                        <p>{{ guest.attendance or "Формат участия не указан" }}</p>
+                                    </div>
+                                    <div class="submission-meta">
+                                        <div class="submission-meta-block">
+                                            <span>Напитки</span>
+                                            <p>
+                                                {% if guest.drinks %}
+                                                    {{ guest.drinks|join(", ") }}
+                                                {% else %}
+                                                    Не указаны
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                        <div class="submission-meta-block">
+                                            <span>Ограничения в питании</span>
+                                            <p>{{ guest.dietary_note or "Не указаны" }}</p>
+                                        </div>
+                                    </div>
+                                </section>
+                                {% endfor %}
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="submission-empty reveal reveal-scale">
+                        Пока нет ни одной сохранённой анкеты.
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', path='/app.js') }}?v=20260427-submissions1"></script>
+</body>
+</html>

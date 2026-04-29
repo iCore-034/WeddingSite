@@ -1,0 +1,8 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+Caddyfile
+docker-compose.deploy.yml

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Day</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Luxurious+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v=20260427-revealfix2">
+</head>
+<body>
+    <main class="page">
+        <section class="panel hero-panel full-bleed reveal reveal-fade">
+            <div class="hero-image-wrap">
+                <img
+                    class="hero-photo"
+                    src="{{ url_for('static', path='/images/selfy_couple.png') }}"
+                    alt="Свадебная фотография"
+                >
+                <div class="hero-shade"></div>
+                <div class="hero-overlay">
+                    <p class="hero-overline reveal reveal-scale" data-reveal-delay="0">Wedding Day</p>
+                    <h1 class="reveal reveal-fade-up" data-reveal-delay="120">Роман и Александра</h1>
+                    <p class="hero-date reveal reveal-fade-up" data-reveal-delay="220">12 | 09 | 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-shell invitation-section reveal reveal-fade-up">
+            <div class="two-column compact-grid invitation-grid">
+                <div class="media-block calendar-block reveal reveal-slide-left" data-reveal-delay="60">
+                    <img src="{{ url_for('static', path='/images/invitation-photo.png') }}" alt="Портрет пары">
+                </div>
+                <div class="copy-block invitation-copy reveal reveal-slide-right" data-reveal-delay="120">
+                <h2>Дорогие гости</h2>
+                <p>
+                    Спешим сообщить радостную новость – мы женимся! 
+                </p>
+                <p>
+                   В этот день мы очень хотим оказаться в окружении самых близких и дорогих для нас людей, 
+                    поэтому будем рады, если вы разделите с нами это радостное событие!
+                </p>
+                <p class="script-line"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-shell calendar-divider-section reveal reveal-fade">
+            <div class="calendar-divider-frame reveal reveal-scale">
+                <img src="{{ url_for('static', path='/images/calendar.png') }}" alt="Календарь">
+            </div>
+        </section>
+
+        <section class="panel content-shell info-section ceremony-section reveal reveal-fade-up">
+            <div class="two-column compact-grid">
+                <div class="copy-block reveal reveal-slide-right" data-reveal-delay="40">
+                    <h2>Церемония бракосочетания</h2>
+                    <ul class="details-list">
+                        <li><span>Дата и время</span><strong>12 сентября 2026, 13:45</strong></li>
+                        <li><span>Адрес</span><strong>Дворец бракосочетаний г.Владимир, ул. Растопчина, 51</strong></li>
+                        <li><span>Навигация</span><a href="https://yandex.ru/maps/-/CPG4zNy-" target="_blank" rel="noreferrer">Открыть карту</a></li>
+                    </ul>
+                </div>
+                <div class="media-block right-photo reveal reveal-slide-left" data-reveal-delay="120">
+                    <img src="{{ url_for('static', path='/images/location.jpg') }}" alt="Зал церемонии">
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-shell info-section location-section reveal reveal-fade-up" id="location">
+            <div class="two-column compact-grid">
+                <div class="media-block left-photo reveal reveal-slide-left" data-reveal-delay="40">
+                    <img src="{{ url_for('static', path='/images/location-b.jpg') }}" alt="Локация праздника">
+                </div>
+                <div class="copy-block reveal reveal-slide-right" data-reveal-delay="120">
+                    <h2>Локация</h2>
+                    <ul class="details-list">
+                        <li><span>Описание</span><strong>Уютная веранда, расположенная в самом центре города</strong></li>
+                        <li><span>Площадка</span><strong>Ресторан "Панорама"</strong></li>
+                        <li><span>Адрес</span><strong>г. Владимир, ул. Большая Московская, 44Б</strong></li>
+                        <li><span>Маршрут</span><a href="https://yandex.ru/maps/-/CPG47Mo6" target="_blank" rel="noreferrer">Открыть карту</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-shell program-section reveal reveal-fade-up">
+            <div class="single-column narrow-column reveal reveal-fade-up" data-reveal-delay="40">
+                <h2>Программа дня</h2>
+                <ol class="timeline-list">
+                    <li>
+                        <div class="timeline-side">
+                            <span class="timeline-time">15:00</span>
+                            <img src="{{ url_for('static', path='/images/rings.png') }}" alt="" class="timeline-icon" aria-hidden="true">
+                        </div>
+                        <strong class="timeline-copy">Церемония бракосочетания</strong>
+                    </li>
+                    <li>
+                        <div class="timeline-side">
+                            <span class="timeline-time">15:30</span>
+                            <img src="{{ url_for('static', path='/images/goblet.png') }}" alt="" class="timeline-icon" aria-hidden="true">
+                        </div>
+                        <strong class="timeline-copy">Фотографии и фуршет</strong>
+                    </li>
+                    <li>
+                        <div class="timeline-side">
+                            <span class="timeline-time">16:30</span>
+                            <img src="{{ url_for('static', path='/images/plates.png') }}" alt="" class="timeline-icon" aria-hidden="true">
+                        </div>
+                        <strong class="timeline-copy">Праздничный ужин</strong>
+                    </li>
+                    <li>
+                        <div class="timeline-side">
+                            <span class="timeline-time">18:00</span>
+                            <img src="{{ url_for('static', path='/images/music.png') }}" alt="" class="timeline-icon" aria-hidden="true">
+                        </div>
+                        <strong class="timeline-copy">Танцы и вечерняя программа</strong>
+                    </li>
+                    <li>
+                        <div class="timeline-side">
+                            <span class="timeline-time">21:00</span>
+                            <img src="{{ url_for('static', path='/images/cake.png') }}" alt="" class="timeline-icon" aria-hidden="true">
+                        </div>
+                        <strong class="timeline-copy">Завершение мероприятия</strong>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="panel content-shell wishes-section reveal reveal-fade-up">
+            <div class="single-column narrow-column reveal reveal-fade-up" data-reveal-delay="40">
+                <h2>Пожелания</h2>
+                    <ol class="wish-list">
+                        <li>Мы не хотим обременять вас выбором подарка, поэтому будем рады вкладу в бюджет нашей молодой семьи.</li>
+                        <li class="wish-separator" aria-hidden="true"></li>
+                        <li>Будем благодарны, если вы откажетесь от живых цветов в пользу пополнения нашего домашнего бара.</li>
+                        <li class="wish-separator" aria-hidden="true"></li>
+                        <li>Поцелуй – искреннее проявление чувств, которое не может быть «‎по заказу», поэтому будем благодарны, если вы воздержитесь от криков «‎Горько!».</li>
+                    </ol>
+            </div>
+        </section>
+
+        <section class="panel content-shell form-panel reveal reveal-fade-up" id="rsvp">
+            <div class="form-heading reveal reveal-fade-up" data-reveal-delay="40">
+                <div>
+                    <!-- <p class="section-kicker">Анкета гостя</p> -->
+                    <h2>Подтвердите участие</h2>
+                </div>
+                {% if success %}
+                <div class="success-banner">
+                    Спасибо, анкета сохранена.
+                </div>
+                {% endif %}
+            </div>
+
+            <form action="/submit" method="post" id="guest-form" class="guest-form reveal reveal-fade-up" data-reveal-delay="120">
+                <div id="guest-list" class="guest-list">
+                    <div class="guest-row" data-guest-index="0">
+                        <div class="guest-top-row">
+                            <label class="line-field">
+                                <span>Имя</span>
+                                <input type="text" name="guest_first_name" placeholder="Имя" required>
+                            </label>
+                            <label class="line-field">
+                                <span>Фамилия</span>
+                                <input type="text" name="guest_last_name" placeholder="Фамилия" required>
+                            </label>
+                        </div>
+
+                        <div class="inline-row">
+                            <span class="inline-label">Будете ли присутствовать?</span>
+                            <input type="hidden" name="guest_attendance" value="">
+                            <button type="button" class="select-trigger attendance-trigger">Выберите вариант</button>
+                        </div>
+                        <p class="selection-summary attendance-summary">Вариант пока не выбран</p>
+
+                        <div class="inline-row drinks-row">
+                            <span class="inline-label">Предпочтения по алкогольным напиткам</span>
+                            <input type="hidden" name="guest_drinks" value="">
+                            <button type="button" class="select-trigger drink-trigger">Выберите напитки</button>
+                        </div>
+                        <p class="selection-summary drink-summary">Пока ничего не выбрано</p>
+
+                        <label class="stacked-field guest-note-field">
+                            <span>Сообщите об ограничениях в питании</span>
+                            <textarea name="guest_dietary_note" rows="2" placeholder="Например: без орехов, без рыбы"></textarea>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="guest-buttons">
+                    <button type="button" id="add-guest" class="secondary-button">Добавить гостя</button>
+                    <button type="button" id="remove-guest" class="danger-button">Убрать гостя</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button submit-button">Отправить анкету</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel content-shell countdown-panel reveal reveal-fade-up">
+            <div class="single-column narrow-column centered-column reveal reveal-scale" data-reveal-delay="40">
+                <p class="section-kicker">Очень ждём вас</p>
+                <h2>До праздника осталось</h2>
+                <p class="countdown-copy" id="countdown" data-date="2026-09-12T00:00:00+03:00">
+                    156 дней, 17 часов, 24 минуты, 37 секунд
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="attendance-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="attendance"></div>
+        <div class="modal-dialog small-dialog" role="dialog" aria-modal="true" aria-labelledby="attendance-modal-title">
+            <div class="modal-header">
+                <div>
+                    <p class="section-kicker">Формат участия</p>
+                    <h3 id="attendance-modal-title">Выберите вариант</h3>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="attendance" aria-label="Закрыть">×</button>
+            </div>
+            <div class="radio-options">
+                {% for option in attendance_options %}
+                <label class="radio-option">
+                    <input type="radio" name="attendance_modal_option" value="{{ option }}">
+                    <span>{{ option }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="primary-button" id="save-attendance">Сохранить выбор</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="drink-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="drink"></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div>
+                    <p class="section-kicker">Напитки</p>
+                    <h3 id="modal-title">Выберите напитки</h3>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="drink" aria-label="Закрыть">×</button>
+            </div>
+            <div class="drink-options">
+                {% for drink in drink_options %}
+                <label class="drink-option">
+                    <input type="checkbox" value="{{ drink }}">
+                    <span>{{ drink }}</span>
+                </label>
+                {% endfor %}
+                <label class="drink-option custom-option">
+                    <input type="checkbox" value="__custom__" id="custom-drink-toggle">
+                    <span>Свой вариант</span>
+                    <input type="text" id="custom-drink-input" placeholder="Введите свой вариант">
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal="drink">Отмена</button>
+                <button type="button" class="primary-button" id="save-drinks">Сохранить выбор</button>
+            </div>
+        </div>
+    </div>
+
+    <template id="guest-row-template">
+        <div class="guest-row" data-guest-index="__INDEX__">
+            <div class="guest-top-row">
+                <label class="line-field">
+                    <span>Имя</span>
+                    <input type="text" name="guest_first_name" placeholder="Имя" required>
+                </label>
+                <label class="line-field">
+                    <span>Фамилия</span>
+                    <input type="text" name="guest_last_name" placeholder="Фамилия" required>
+                </label>
+            </div>
+
+            <div class="inline-row">
+                <span class="inline-label">Будете ли присутствовать?</span>
+                <input type="hidden" name="guest_attendance" value="">
+                <button type="button" class="select-trigger attendance-trigger">Выберите вариант</button>
+            </div>
+            <p class="selection-summary attendance-summary">Вариант пока не выбран</p>
+
+            <div class="inline-row drinks-row">
+                <span class="inline-label">Предпочтения по алкогольным напиткам</span>
+                <input type="hidden" name="guest_drinks" value="">
+                <button type="button" class="select-trigger drink-trigger">Выберите напитки</button>
+            </div>
+            <p class="selection-summary drink-summary">Пока ничего не выбрано</p>
+
+            <label class="stacked-field guest-note-field">
+                <span>Сообщите об ограничениях в питании</span>
+                <textarea name="guest_dietary_note" rows="2" placeholder="Например: без орехов, без рыбы"></textarea>
+            </label>
+        </div>
+    </template>
+
+    <script>
+        window.DRINK_OPTIONS = {{ drink_options | tojson }};
+    </script>
+    <script src="{{ url_for('static', path='/app.js') }}?v=20260427-revealfix1"></script>
+</body>
+</html>
