@@ -1,9 +1,16 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import hmac
+import os
 import re
+import secrets
+import time
+from collections import defaultdict, deque
 from datetime import datetime
 from pathlib import Path
+from threading import Lock
 
 from fastapi import FastAPI, File, Request, UploadFile
 from fastapi.responses import RedirectResponse
@@ -14,6 +21,15 @@ from fastapi.templating import Jinja2Templates
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "guest_submissions.json"
 PHOTO_UPLOAD_DIR = BASE_DIR / "photo_uploads"
+
+# The token is stateless: no personal data is stored just to protect the form.
+FORM_SECRET = (os.getenv("FORM_SECRET") or secrets.token_urlsafe(32)).encode("utf-8")
+FORM_TOKEN_MAX_AGE_SECONDS = 12 * 60 * 60
+MIN_FORM_FILL_SECONDS = 2
+RATE_LIMIT_WINDOW_SECONDS = 15 * 60
+RATE_LIMIT_SUBMISSIONS = 4
+SUBMISSION_ATTEMPTS: dict[str, deque[float]] = defaultdict(deque)
+SUBMISSION_ATTEMPTS_LOCK = Lock()
 
 app = FastAPI(title="Wedding Site")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
@@ -39,6 +55,45 @@ ATTENDANCE_OPTIONS = [
     "Пока не знаю",
     "Не смогу прийти",
 ]
+
+
+def create_form_token(issued_at: int) -> str:
+    payload = str(issued_at)
+    signature = hmac.new(FORM_SECRET, payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{payload}.{signature}"
+
+
+def is_valid_form_token(token: str, issued_at: int) -> bool:
+    expected = create_form_token(issued_at)
+    return hmac.compare_digest(token, expected)
+
+
+def get_client_ip(request: Request) -> str:
+    forwarded_for = request.headers.get("x-forwarded-for", "")
+    if forwarded_for:
+        return forwarded_for.split(",", maxsplit=1)[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def is_rate_limited(client_ip: str, now: float) -> bool:
+    with SUBMISSION_ATTEMPTS_LOCK:
+        attempts = SUBMISSION_ATTEMPTS[client_ip]
+        cutoff = now - RATE_LIMIT_WINDOW_SECONDS
+        while attempts and attempts[0] < cutoff:
+            attempts.popleft()
+
+        if len(attempts) >= RATE_LIMIT_SUBMISSIONS:
+            return True
+
+        attempts.append(now)
+        return False
+
+
+def is_safe_guest_value(value: str, max_length: int) -> bool:
+    normalized = value.strip()
+    if len(normalized) > max_length:
+        return False
+    return not re.search(r"(?:https?://|www\.|<[^>]+>)", normalized, flags=re.IGNORECASE)
 
 
 def load_submissions() -> list[dict[str, object]]:
@@ -86,6 +141,7 @@ def save_uploaded_photo(upload: UploadFile) -> str | None:
 
 @app.get("/")
 async def home(request: Request, success: int = 0) -> object:
+    issued_at = int(time.time())
     return templates.TemplateResponse(
         request,
         "index.html",
@@ -93,6 +149,8 @@ async def home(request: Request, success: int = 0) -> object:
             "drink_options": DRINK_OPTIONS,
             "attendance_options": ATTENDANCE_OPTIONS,
             "success": bool(success),
+            "form_issued_at": issued_at,
+            "form_token": create_form_token(issued_at),
         },
     )
 
@@ -178,6 +236,28 @@ async def upload_photo(request: Request, photos: list[UploadFile] = File(...)) -
 @app.post("/submit")
 async def submit_guest_form(request: Request) -> RedirectResponse:
     form = await request.form()
+    now = time.time()
+
+    # Bots commonly fill every input, including this intentionally hidden one.
+    if form.get("contact_website", "").strip():
+        return RedirectResponse(url="/", status_code=303)
+
+    try:
+        issued_at = int(form.get("form_issued_at", ""))
+    except (TypeError, ValueError):
+        return RedirectResponse(url="/", status_code=303)
+
+    token = form.get("form_token", "")
+    form_age = now - issued_at
+    if (
+        not isinstance(token, str)
+        or not is_valid_form_token(token, issued_at)
+        or form_age < MIN_FORM_FILL_SECONDS
+        or form_age > FORM_TOKEN_MAX_AGE_SECONDS
+        or is_rate_limited(get_client_ip(request), now)
+    ):
+        return RedirectResponse(url="/", status_code=303)
+
     guest_first_name = form.getlist("guest_first_name")
     guest_last_name = form.getlist("guest_last_name")
     guest_attendance = form.getlist("guest_attendance")
@@ -204,6 +284,19 @@ async def submit_guest_form(request: Request) -> RedirectResponse:
 
         if not first_name and not last_name:
             continue
+
+        if (
+            not is_safe_guest_value(first_name, 60)
+            or not is_safe_guest_value(last_name, 80)
+            or not is_safe_guest_value(dietary_note, 300)
+            or attendance not in {"", *ATTENDANCE_OPTIONS}
+            or len(drinks) > len(DRINK_OPTIONS) + 1
+            or any(
+                drink not in DRINK_OPTIONS and not is_safe_guest_value(drink, 80)
+                for drink in drinks
+            )
+        ):
+            return RedirectResponse(url="/", status_code=303)
 
         guests.append(
             {

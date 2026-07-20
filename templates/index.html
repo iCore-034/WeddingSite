@@ -156,6 +156,11 @@
             </div>
 
             <form action="/submit" method="post" id="guest-form" class="guest-form reveal reveal-fade-up" data-reveal-delay="120">
+                <input type="hidden" name="form_issued_at" value="{{ form_issued_at }}">
+                <input type="hidden" name="form_token" value="{{ form_token }}">
+                <div class="bot-trap" aria-hidden="true">
+                    <label>Не заполняйте это поле <input type="text" name="contact_website" tabindex="-1" autocomplete="off"></label>
+                </div>
                 <div id="guest-list" class="guest-list">
                     <div class="guest-row" data-guest-index="0">
                         <div class="guest-top-row">
