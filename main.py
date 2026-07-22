@@ -6,16 +6,20 @@ import hmac
 import os
 import re
 import secrets
+import tempfile
 import time
+import zipfile
 from collections import defaultdict, deque
 from datetime import datetime
 from pathlib import Path
 from threading import Lock
 
-from fastapi import FastAPI, File, Request, UploadFile
-from fastapi.responses import RedirectResponse
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile, status
+from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.background import BackgroundTask
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -34,6 +38,7 @@ SUBMISSION_ATTEMPTS_LOCK = Lock()
 app = FastAPI(title="Wedding Site")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+download_security = HTTPBasic()
 
 DRINK_OPTIONS = [
     "Водка",
@@ -94,6 +99,19 @@ def is_safe_guest_value(value: str, max_length: int) -> bool:
     if len(normalized) > max_length:
         return False
     return not re.search(r"(?:https?://|www\.|<[^>]+>)", normalized, flags=re.IGNORECASE)
+
+
+def require_download_access(credentials: HTTPBasicCredentials = Depends(download_security)) -> None:
+    valid_login = secrets.compare_digest(credentials.username, "admin")
+    valid_password = secrets.compare_digest(credentials.password, "admin12345")
+    if valid_login and valid_password:
+        return
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Неверный логин или пароль.",
+        headers={"WWW-Authenticate": "Basic"},
+    )
 
 
 def load_submissions() -> list[dict[str, object]]:
@@ -231,6 +249,37 @@ async def upload_photo(request: Request, photos: list[UploadFile] = File(...)) -
         await photo.close()
 
     return RedirectResponse(url=f"/photo?success={1 if saved_files else 0}", status_code=303)
+
+
+@app.get("/save-all-photo")
+async def download_all_photos(_: None = Depends(require_download_access)) -> FileResponse:
+    photos = [path for path in PHOTO_UPLOAD_DIR.iterdir() if path.is_file()] if PHOTO_UPLOAD_DIR.exists() else []
+    if not photos:
+        raise HTTPException(status_code=404, detail="Загруженных фотографий пока нет.")
+
+    with tempfile.NamedTemporaryFile(prefix="wedding-photos-", suffix=".zip", delete=False) as archive_file:
+        archive_path = Path(archive_file.name)
+
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for photo in photos:
+            archive.write(photo, arcname=photo.name)
+
+    return FileResponse(
+        archive_path,
+        media_type="application/zip",
+        filename="wedding-photos.zip",
+        background=BackgroundTask(archive_path.unlink, missing_ok=True),
+    )
+
+
+@app.get("/save-guest-submissions")
+async def download_guest_submissions(_: None = Depends(require_download_access)) -> Response:
+    content = DATA_FILE.read_bytes() if DATA_FILE.exists() else b"[]\n"
+    return Response(
+        content=content,
+        media_type="application/json",
+        headers={"Content-Disposition": 'attachment; filename="guest_submissions.json"'},
+    )
 
 
 @app.post("/submit")

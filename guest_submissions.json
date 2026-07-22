@@ -3,49 +3,10 @@
     "guests": [
       {
         "first_name": "Санька",
-        "last_name": "Кургузёныш",
+        "last_name": "Оробец",
         "attendance": "И церемония, и банкет",
         "drinks": [
           "Водка"
-        ],
-        "dietary_note": ""
-      }
-    ]
-  },
-  {
-    "guests": [
-      {
-        "first_name": "Шпиндюль",
-        "last_name": "Кургузий",
-        "attendance": "Только на банкете",
-        "drinks": [
-          "Водка"
-        ],
-        "dietary_note": "Без лактозы"
-      }
-    ]
-  },
-  {
-    "guests": [
-      {
-        "first_name": "Биби",
-        "last_name": "Бубу",
-        "attendance": "Пока не знаю",
-        "drinks": [
-          "Красное вино п/сух"
-        ],
-        "dietary_note": "Хуилки бибруратин Санькочёусин Баблинио кекекекекеке вуву бадуда"
-      }
-    ]
-  },
-  {
-    "guests": [
-      {
-        "first_name": "Ф",
-        "last_name": "А",
-        "attendance": "Только на церемонии",
-        "drinks": [
-          "Соджу"
         ],
         "dietary_note": ""
       }
